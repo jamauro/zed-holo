@@ -6,11 +6,13 @@
   "/>"
 ] @punctuation.bracket.html
 
-; Plain text content. Captured explicitly so that, inside a `~HOLO` sigil, it
+; Plain text content. Captured as @embedded so that, inside a `~HOLO` sigil, it
 ; overrides the string color Elixir paints across the whole sigil body —
 ; otherwise text like `Cancel` in `<button>Cancel</button>` shows up green.
-(text) @text
-(raw_directive_text) @text
+; @embedded must be a *defined* color in the theme (an undefined capture is
+; transparent and lets the underlying string color through).
+(text) @embedded
+(raw_directive_text) @embedded
 
 ; HTML element tags
 (tag_name) @tag
@@ -18,8 +20,11 @@
 ; Capitalized component tags, e.g. <Foo.Bar> (highlighted like Elixir modules)
 (component_name) @type
 
-; Attributes
-(attribute_name) @attribute
+; Attribute (prop) names. Mapped to @embedded (neutral foreground) rather than
+; @attribute, so they don't collide with `@assign` references inside `{...}`,
+; which Elixir also colors @attribute. Change this to @property (or another
+; defined color) if you'd rather prop names keep a hue.
+(attribute_name) @embedded
 
 ; Event attributes, e.g. $click
 (event_attribute
