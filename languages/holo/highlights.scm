@@ -20,11 +20,11 @@
 ; Capitalized component tags, e.g. <Foo.Bar> (highlighted like Elixir modules)
 (component_name) @type
 
-; Attribute (prop) names. Mapped to @embedded (neutral foreground) rather than
-; @attribute, so they don't collide with `@assign` references inside `{...}`,
-; which Elixir also colors @attribute. Change this to @property (or another
-; defined color) if you'd rather prop names keep a hue.
-(attribute_name) @embedded
+; Attribute (prop) names. Mapped to a dedicated @tag.attribute capture (not
+; @attribute) so they don't collide with `@assign` references inside `{...}`,
+; which Elixir colors @attribute. Set its color via the "tag.attribute" key in
+; your theme / theme_overrides; nothing else uses it.
+(attribute_name) @tag.attribute
 
 ; Event attributes, e.g. $click
 (event_attribute
