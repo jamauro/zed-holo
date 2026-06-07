@@ -1,7 +1,7 @@
 ; `{...}` expressions, and the conditions of `{%if ...}` / `{%for ...}`
 ; blocks, are Elixir.
-(expression_content) @injection.content
-(#set! injection.language "elixir")
+((expression_content) @injection.content
+  (#set! injection.language "elixir"))
 
 ; <script> bodies are JavaScript.
 (script_element
