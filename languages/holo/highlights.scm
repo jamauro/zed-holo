@@ -6,6 +6,12 @@
   "/>"
 ] @punctuation.bracket.html
 
+; Plain text content. Captured explicitly so that, inside a `~HOLO` sigil, it
+; overrides the string color Elixir paints across the whole sigil body —
+; otherwise text like `Cancel` in `<button>Cancel</button>` shows up green.
+(text) @text
+(raw_directive_text) @text
+
 ; HTML element tags
 (tag_name) @tag
 
