@@ -6,9 +6,6 @@ description = "Syntax highlighting for the HOLO template language (Hologram fram
 authors = ["jamauro <jamauro@gmail.com>"]
 repository = "https://github.com/jamauro/zed-holo"
 
-# For local development this points at the grammar on disk via a file:// URL.
-# Before publishing, change `repository` to the public GitHub URL of the
-# grammar and `rev` to a tagged commit there.
 [grammars.holo]
-repository = "file:///Users/jam/Projects/tree-sitter-holo"
-rev = "2a5310ea096101866fbb72acac65e9b6eff90567"
+repository = "https://github.com/jamauro/tree-sitter-holo"
+rev = "590aabe2291facc68061153194682a47c6f22497"
