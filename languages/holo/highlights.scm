@@ -17,8 +17,10 @@
 ; HTML element tags
 (tag_name) @tag
 
-; Capitalized component tags, e.g. <Foo.Bar> (highlighted like Elixir modules)
-(component_name) @type
+; Capitalized component tags, e.g. <Foo.Bar>. Given a dedicated @tag.component
+; capture so the color is independent of Elixir module/type highlighting. Set
+; its color via the "tag.component" key in your theme / theme_overrides.
+(component_name) @tag.component
 
 ; Attribute (prop) names. Mapped to a dedicated @tag.attribute capture (not
 ; @attribute) so they don't collide with `@assign` references inside `{...}`,
