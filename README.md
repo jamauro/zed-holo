@@ -36,22 +36,39 @@ extensions** (or reinstall the dev extension).
 ## `~HOLO` sigils in `.ex` files
 
 Sigil injection is owned by the **Elixir** language, so a separate extension
-can't add it on its own. Add this rule to the Elixir extension's
-`languages/elixir/injections.scm` (it mirrors the existing `~H`/HEEx rule):
+can't add it on its own. Two rules need to be added to the Elixir extension,
+both mirroring what already exists for `~H`/HEEx.
 
-```scheme
-; Hologram HOLO template sigil
-((sigil
-  (sigil_name) @_sigil_name
-  (quoted_content) @injection.content)
-  (#eq? @_sigil_name "HOLO")
-  (#set! injection.language "holo"))
-```
+1. `languages/elixir/injections.scm` — route the sigil body to the `holo`
+   grammar:
 
-On macOS the installed copy lives at:
+   ```scheme
+   ; Hologram HOLO template sigil
+   ((sigil
+     (sigil_name) @_sigil_name
+     (quoted_content) @injection.content)
+     (#eq? @_sigil_name "HOLO")
+     (#set! injection.language "holo"))
+   ```
+
+2. `languages/elixir/highlights.scm` — mark the body `@embedded` instead of a
+   string, otherwise the generic sigil rule paints all the template text (e.g.
+   the `Cancel` in `<button>Cancel</button>`) string-green underneath the
+   injection:
+
+   ```scheme
+   ; Hologram HOLO template sigil
+   (sigil
+     (sigil_name) @string.special
+     (quoted_content) @embedded
+     (#eq? @string.special "HOLO"))
+   ```
+
+On macOS the installed copies live at:
 
 ```
 ~/Library/Application Support/Zed/extensions/installed/elixir/languages/elixir/injections.scm
+~/Library/Application Support/Zed/extensions/installed/elixir/languages/elixir/highlights.scm
 ```
 
 Patching it there works immediately (restart Zed), but **Zed may overwrite it
